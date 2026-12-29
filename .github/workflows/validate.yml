@@ -1,0 +1,28 @@
+name: validate
+
+# pull_request (not pull_request_target): PRs from forks run without secrets
+# and with a read-only token.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npm test
+      # Also after a failing test, so list problems still get their annotations.
+      - run: node scripts/validate-list.js
+        if: ${{ !cancelled() }}

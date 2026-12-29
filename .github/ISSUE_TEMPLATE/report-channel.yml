@@ -1,0 +1,45 @@
+name: AI slop 채널 제보
+description: PR을 만들기 어려울 때 채널을 제보합니다.
+title: "[제보] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        직접 추가할 수 있다면 PR이 더 빠릅니다. 방법과 등록 기준은 [CONTRIBUTING.md](https://github.com/mooowu/slop-shield/blob/main/CONTRIBUTING.md)에 있습니다.
+        채널 하나당 이슈 하나를 만들어 주세요.
+  - type: input
+    id: channel
+    attributes:
+      label: 채널 주소 또는 채널 ID
+      description: 채널 ID(UC로 시작하는 24자)를 알면 ID를 적어 주세요.
+      placeholder: https://www.youtube.com/channel/UC…
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 채널 이름
+      description: "핸들을 적을 때는 @를 빼 주세요. 같은 이름의 GitHub 사용자에게 알림이 갈 수 있습니다."
+    validations:
+      required: true
+  - type: textarea
+    id: videos
+    attributes:
+      label: 대표 영상
+      description: 채널의 성격을 보여 주는 영상 주소를 한 줄에 하나씩, 2~3개 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 근거
+      description: AI 음성·이미지·대본, 업로드 빈도, 서로 비슷한 영상 등 직접 확인한 내용을 적어 주세요.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 확인
+      options:
+        - label: 등록 기준을 읽었고, 채널의 업로드 대부분이 기준에 해당합니다.
+          required: true

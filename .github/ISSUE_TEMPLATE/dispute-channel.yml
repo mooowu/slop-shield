@@ -1,0 +1,44 @@
+name: 등록된 채널 이의 제기
+description: 목록에 잘못 올라간 채널의 재검토나 삭제를 요청합니다.
+title: "[이의] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        채널 운영자가 아니어도 요청할 수 있습니다. 이슈는 공개되므로 개인 정보나 신분증을 올리지 마세요.
+  - type: input
+    id: channel
+    attributes:
+      label: 채널 ID
+      description: "[목록 파일](https://github.com/mooowu/slop-shield/blob/main/lists/ai-slop.txt)에 있는 ID를 그대로 적어 주세요."
+      placeholder: UC…
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: 사유
+      options:
+        - 등록 기준에 맞지 않음
+        - 채널의 내용이 바뀜
+        - 채널 ID가 잘못 등록됨
+        - 기타
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 설명
+      description: 판단에 도움이 되는 영상 주소나 제작 과정 설명을 함께 적어 주세요.
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: 채널과의 관계
+      options:
+        - 채널 운영자 또는 관계자
+        - 시청자
+        - 기타
+    validations:
+      required: true

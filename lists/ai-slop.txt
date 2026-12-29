@@ -1,0 +1,9 @@
+# Slop Shield: AI slop 유튜브 채널 목록
+#
+# 형식: <채널 ID> <@핸들 또는 채널 이름> # 메모(선택)
+# 예시: UCxxxxxxxxxxxxxxxxxxxxxx @handle # AI 음성 + AI 이미지, 하루 10개 이상 업로드
+#
+# - 한 줄에 채널 하나. 채널 ID는 UC로 시작하는 24자입니다.
+# - 채널 ID 순서로 정렬합니다. `npm run list:format`이 정렬해 줍니다.
+# - #으로 시작하는 줄은 주석입니다.
+# - 등록 기준과 PR 방법: CONTRIBUTING.md

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slop Shield</title>
+  <link rel="stylesheet" href="../options/shared.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>Slop Shield</h1>
+
+    <div class="group">
+      <label class="switch-row">차단 사용
+        <input type="checkbox" role="switch" class="switch" id="enabled" checked>
+      </label>
+      <label class="switch-row">빈자리 채우기
+        <input type="checkbox" role="switch" class="switch" id="refill" checked>
+      </label>
+    </div>
+
+    <dl class="num">
+      <div><dt>가린 영상</dt><dd id="blocked">–</dd></div>
+      <div><dt>등록한 채널</dt><dd id="channels">–</dd></div>
+    </dl>
+
+    <div class="group">
+      <button type="button" id="block-tab" class="primary" aria-describedby="tab-note" aria-disabled="true">이 채널 차단</button>
+      <p id="tab-note" class="muted">채널 페이지에서 사용할 수 있습니다.</p>
+    </div>
+
+    <form id="add-form">
+      <label for="add-input">채널 추가</label>
+      <div>
+        <input type="text" id="add-input" placeholder="ID, @핸들 또는 주소" autocomplete="off" spellcheck="false">
+        <button type="submit" id="add-submit">추가</button>
+      </div>
+    </form>
+    <p id="status" class="status" role="status"></p>
+
+    <p class="links">
+      <a id="open-options" href="../options/options.html" target="_blank">목록과 설정 관리</a>
+      <a data-repo="CONTRIBUTING.md" target="_blank" rel="noopener">AI slop 채널 제보하기</a>
+    </p>
+  </main>
+
+  <script src="../core/keys.js"></script>
+  <script src="../options/shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

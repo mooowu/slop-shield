@@ -1,0 +1,48 @@
+[data-ss-hidden],
+[data-ss-empty],
+[data-ss-hold] {
+  display: none !important;
+}
+
+/* YouTube loads the next page when this element becomes visible. Pinning it to the viewport,
+   invisibly, makes YouTube do that now. */
+[data-ss-pull] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Grid shelves nest their items in row elements of fixed length; dissolve the rows so the
+   remaining items close the gap. The attribute holds the gap the item margins added up to (16 on
+   desktop, 8 on mobile); half a pixel less keeps rounding from wrapping a full row. */
+[data-ss-rows] {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 24px 15.5px;
+}
+[data-ss-rows] > .ytGridShelfViewModelGridShelfRow {
+  display: contents !important;
+}
+[data-ss-rows] > .ytGridShelfViewModelGridShelfRow > .ytGridShelfViewModelGridShelfItem {
+  margin-inline: 0 !important;
+}
+[data-ss-rows="8"] {
+  gap: 8px 7.5px;
+}
+
+/* A shelf expanded only to fetch spare items still offers "show more", never "show less". */
+[data-ss-capped] .button-container,
+[data-ss-capped] .ytGridShelfViewModelGridShelfBottomButtonContainer > div {
+  display: none !important;
+}
+[data-ss-capped="more"] #contents-container + .button-container,
+[data-ss-capped="more"] .ytGridShelfViewModelGridShelfBottomButtonContainer > div:first-child {
+  display: block !important;
+}

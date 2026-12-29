@@ -1,0 +1,21 @@
+body { width: 320px; }
+main { display: grid; gap: 16px; padding: 16px; }
+h1 { font-size: 16px; line-height: 1.4; font-weight: 650; }
+.group { display: grid; gap: 10px; }
+#tab-note { font-size: 13px; }
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+dt { color: var(--muted); font-size: 13px; }
+dd { font-size: 18px; font-weight: 600; }
+
+form { display: grid; gap: 6px; }
+form label { font-weight: 600; }
+form div { display: flex; gap: 8px; }
+form input { flex: 1; }
+.links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px; }
